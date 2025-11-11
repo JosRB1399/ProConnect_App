@@ -1,0 +1,297 @@
+:root {
+  --bg: #191970;         /* 🎨 Fondo general azul claro */
+  --card: #B3E5FC;       /* Tarjetas blancas para contraste */
+  --accent: #1F51FF;     /* Azul oscuro principal (Midnight Blue) */
+  --muted: #555;         /* Texto secundario */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+}
+
+/* 📌 Contenedor principal */
+.app {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* 🏷️ Encabezado */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 8px 0;
+  color: var(--accent);
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 🧱 Sección principal */
+.main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* 💬 Lista de comentarios */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-top: 18px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 12px;
+}
+
+/* 🗂️ Tarjetas */
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(25, 25, 112, 0.2); /* sombra azul tenue */
+  border: 2px solid var(--accent); /* borde azul oscuro */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(25, 25, 112, 0.3);
+}
+
+.comment p {
+  margin: 0;
+  color: #111;
+}
+
+/* ✍️ Formulario */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+textarea:focus {
+  border: 1px solid var(--accent);
+}
+
+/* 🔘 Botones */
+.form-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #00008B; /* azul más intenso */
+  transform: scale(1.03);
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ✅ Mensajes */
+.success {
+  color: #2e7d32;
+  margin-top: 8px;
+}
+
+.error {
+  color: #c62828;
+  margin-top: 8px;
+}
+
+/* ⚙️ Pie de página */
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 💬💬 Diseño de comentarios personalizados tipo nube */
+.comments-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5rem; /* 🌟 Espaciado moderado entre nubes */
+  margin-top: 3rem;
+}
+
+/* 🌥️ Tarjeta con forma de nube rectangular */
+.comment-card {
+  position: relative;
+  width: 340px;
+  color: #333;
+  background: #fff;
+  border-radius: 24px;
+  padding: 4.5rem 2rem 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: visible;
+}
+
+/* ☁️ Base redondeada tipo nube */
+.comment-card::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 70%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.comment-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* 🔵 Imagen circular centrada arriba */
+.comment-photo {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #00b4ff;
+  background: #fff;
+}
+
+.comment-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 🧾 Contenido dentro de la nube */
+.comment-content h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.comment-content .role {
+  color: #00b4ff;
+  font-size: 0.95rem;
+  margin-bottom: 0.7rem;
+}
+
+.stars {
+  color: #ffcc00;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+blockquote {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #191970;
+  border-left: 3px solid #00b4ff;
+  padding-left: 12px;
+  line-height: 1.5;
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+/* 🔻 Punta inferior decorativa (imitando burbuja de diálogo) */
+.comment-card::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 18px solid #111;
+}
+
+/* ✅ Ajuste del tamaño de la sección de comentarios tipo NUBE */
+.comments-container {
+  width: 100%;
+  max-width: 900px;   /* ✅ o 850px como tus tarjetas */
+  margin: 100px auto 0;   /* ✅ agrega espacio arriba */
+  padding: 0 20px;
+  gap: 4rem;             /* opcional, separa más las tarjetas entre sí */
+}
+
+/* ✅ Ajuste del tamaño de cada tarjeta tipo nube */
+.comment-card {
+  width: 100%;          /* ✅ Ahora ocupa todo el ancho disponible */
+  max-width: 850px;     /* ✅ Ancho exacto similar al marcado en rojo */
+}
+
+/* ✅ Baja el cuadro del título */
+.comment-title-box {
+  margin-top: 60px;
+}
+
+.form {
+  width: 90%;          /* ✅ vuelve a ocupar todo el ancho disponible */
+  max-width: 2800px;    /* ✅ grande como antes */
+  margin: 2rem auto;    /* ✅ centrado arriba y abajo */
+  padding: 0 2rem;    /* ✅ espacio a los lados (ajusta si quieres más) */
+}
+
+.comments-container {
+  margin-top: 80px;   /* ✅ baja todo el bloque blanco */
+}
+
+
+
+
+
+
+
+

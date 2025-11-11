@@ -1,0 +1,132 @@
+/* 💬 Contenedor general */
+.comments-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding: 2rem 1rem;
+  background: none;
+}
+
+/* 💭 Tarjeta tipo "nube" rectangular */
+.comment-card {
+  position: relative;
+  background: #ffffff;
+  color: #191970;
+  border-radius: 24px;
+  padding: 3.5rem 2rem 3.2rem 2rem;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: visible;
+}
+
+/* ☁️ Base tipo nube (forma ovalada suave en lugar de triángulo) */
+.comment-card::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 36px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 🖼 Imagen circular flotante arriba */
+.comment-photo {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #00b4ff;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0, 180, 255, 0.4);
+}
+
+.comment-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ✍️ Contenido */
+.comment-content h3 {
+  margin-top: 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #191970;
+}
+
+.comment-content .role {
+  color: #00b4ff;
+  font-size: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.stars {
+  color: #00b4ff;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+blockquote {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #555;
+  border-left: 3px solid #00b4ff;
+  padding-left: 12px;
+  line-height: 1.5;
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+/* 🌟 Hover suave */
+.comment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 💬 Ajuste si es un comentario de usuario */
+.user-comment {
+  background: #f9f9f9;
+}
+
+/* ✅ Ajuste de ancho tipo recuadro rojo */
+.comments-container {
+  max-width: 1200px;   /* ancho total del bloque rojo */
+  margin: 0 auto;      /* centrado */
+  padding-top: 5rem;   /* sin mover nada del diseño */
+}
+
+.comment-card {
+  width: 100%;        /* que la tarjeta use todo el ancho disponible */
+  max-width: 850px;   /* similar al tamaño del cuadro rojo */
+}
+
+/* ✅ Título "Zona de Comentarios" en recuadro */
+.comment-title-box {
+  background: #B3E5FC;       /* rectángulo celeste */
+  color: #191970;            /* texto azul oscuro */
+  padding: 1rem 2rem;
+  border-radius: 20px;       /* bordes redondeados */
+  width: fit-content;
+  margin: 0 auto 2rem;       /* centrado */
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ✅ Más espacio entre tarjetas de comentarios */
+.comment-card {
+  margin-bottom: 2.5rem;
+}
+
